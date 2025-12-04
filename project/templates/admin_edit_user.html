@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}ویرایش کاربر - کودک زیبا{% endblock %}
+
+{% block content %}
+<section class="admin-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="admin-form-card">
+                    <div class="admin-form-header">
+                        <div class="admin-breadcrumb">
+                            <a href="{{ url_for('admin_dashboard') }}"><i class="fas fa-tachometer-alt"></i> داشبورد</a>
+                            <i class="fas fa-chevron-left"></i>
+                            <a href="{{ url_for('admin_users') }}">مدیریت کاربران</a>
+                            <i class="fas fa-chevron-left"></i>
+                            <span>ویرایش کاربر</span>
+                        </div>
+                        <h2><i class="fas fa-user-edit"></i> ویرایش کاربر: {{ user.username }}</h2>
+                    </div>
+                    
+                    <form method="POST" class="admin-form">
+                        <div class="user-avatar-large">
+                            <i class="fas fa-user-circle"></i>
+                            <span class="user-id">شناسه کاربر: {{ user.id }}</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="username"><i class="fas fa-user"></i> نام کاربر</label>
+                            <input type="text" class="form-control" id="username" name="username" 
+                                   value="{{ user.username }}" required placeholder="نام کاربر">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email"><i class="fas fa-envelope"></i> ایمیل</label>
+                            <input type="email" class="form-control" id="email" name="email" 
+                                   value="{{ user.email }}" required placeholder="ایمیل کاربر">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone"><i class="fas fa-phone"></i> شماره موبایل</label>
+                            <input type="tel" class="form-control" id="phone" name="phone" 
+                                   value="{{ user.phone if user.phone else '' }}" placeholder="شماره موبایل">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="password"><i class="fas fa-lock"></i> رمز عبور جدید</label>
+                            <div class="password-input">
+                                <input type="password" class="form-control" id="password" name="password" 
+                                       placeholder="برای تغییر رمز عبور پر کنید (اختیاری)">
+                                <button type="button" class="toggle-password">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <small class="form-text text-muted">اگر نمی‌خواهید رمز عبور را تغییر دهید، این فیلد را خالی بگذارید.</small>
+                        </div>
+                        
+                        <div class="user-meta-info">
+                            <p><i class="fas fa-calendar-alt"></i> تاریخ ثبت نام: {{ user.created_at }}</p>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-save"></i> ذخیره تغییرات
+                            </button>
+                            <a href="{{ url_for('admin_users') }}" class="btn btn-secondary btn-lg">
+                                <i class="fas fa-times"></i> انصراف
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

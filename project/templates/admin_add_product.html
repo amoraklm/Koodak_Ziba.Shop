@@ -1,0 +1,331 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if editing %}ویرایش محصول{% else %}افزودن محصول{% endif %} - کودک زیبا{% endblock %}
+
+{% block content %}
+<section class="admin-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="admin-form-card">
+                    <div class="admin-form-header">
+                        <div class="admin-breadcrumb">
+                            <a href="{{ url_for('admin_dashboard') }}"><i class="fas fa-tachometer-alt"></i> داشبورد</a>
+                            <i class="fas fa-chevron-left"></i>
+                            <a href="{{ url_for('admin_products') }}">مدیریت محصولات</a>
+                            <i class="fas fa-chevron-left"></i>
+                            <span>{% if editing %}ویرایش محصول{% else %}افزودن محصول{% endif %}</span>
+                        </div>
+                        <h2>
+                            {% if editing %}
+                            <i class="fas fa-edit"></i> ویرایش محصول: {{ product.name }}
+                            {% else %}
+                            <i class="fas fa-plus-circle"></i> افزودن محصول جدید
+                            {% endif %}
+                        </h2>
+                    </div>
+                    
+                    <form method="POST" class="admin-form" id="productForm">
+                        <!-- Basic Info Section -->
+                        <div class="form-section">
+                            <h4><i class="fas fa-info-circle"></i> اطلاعات اصلی</h4>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="name"><i class="fas fa-tag"></i> نام محصول <span class="required">*</span></label>
+                                        <input type="text" class="form-control" id="name" name="name" 
+                                               value="{{ product.name if editing else '' }}" required 
+                                               placeholder="مثال: پیراهن گلدار دخترانه">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="price"><i class="fas fa-money-bill"></i> قیمت (تومان) <span class="required">*</span></label>
+                                        <input type="number" class="form-control" id="price" name="price" 
+                                               value="{{ product.price if editing else '' }}" required min="0"
+                                               placeholder="مثال: 350000">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="category"><i class="fas fa-folder"></i> دسته‌بندی <span class="required">*</span></label>
+                                        <select class="form-control" id="category" name="category" required>
+                                            <option value="">انتخاب کنید</option>
+                                            <option value="girls" {% if editing and product.category == 'girls' %}selected{% endif %}>دخترانه</option>
+                                            <option value="boys" {% if editing and product.category == 'boys' %}selected{% endif %}>پسرانه</option>
+                                            <option value="baby" {% if editing and product.category == 'baby' %}selected{% endif %}>نوزاد</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="age_group"><i class="fas fa-child"></i> رده سنی <span class="required">*</span></label>
+                                        <select class="form-control" id="age_group" name="age_group" required>
+                                            <option value="">انتخاب کنید</option>
+                                            <option value="0-3 ماه" {% if editing and product.age_group == '0-3 ماه' %}selected{% endif %}>0-3 ماه</option>
+                                            <option value="3-6 ماه" {% if editing and product.age_group == '3-6 ماه' %}selected{% endif %}>3-6 ماه</option>
+                                            <option value="6-12 ماه" {% if editing and product.age_group == '6-12 ماه' %}selected{% endif %}>6-12 ماه</option>
+                                            <option value="0-12 ماه" {% if editing and product.age_group == '0-12 ماه' %}selected{% endif %}>0-12 ماه</option>
+                                            <option value="1-2 سال" {% if editing and product.age_group == '1-2 سال' %}selected{% endif %}>1-2 سال</option>
+                                            <option value="2-3 سال" {% if editing and product.age_group == '2-3 سال' %}selected{% endif %}>2-3 سال</option>
+                                            <option value="2-4 سال" {% if editing and product.age_group == '2-4 سال' %}selected{% endif %}>2-4 سال</option>
+                                            <option value="3-5 سال" {% if editing and product.age_group == '3-5 سال' %}selected{% endif %}>3-5 سال</option>
+                                            <option value="4-6 سال" {% if editing and product.age_group == '4-6 سال' %}selected{% endif %}>4-6 سال</option>
+                                            <option value="6-8 سال" {% if editing and product.age_group == '6-8 سال' %}selected{% endif %}>6-8 سال</option>
+                                            <option value="8-10 سال" {% if editing and product.age_group == '8-10 سال' %}selected{% endif %}>8-10 سال</option>
+                                            <option value="10-12 سال" {% if editing and product.age_group == '10-12 سال' %}selected{% endif %}>10-12 سال</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="image"><i class="fas fa-image"></i> آدرس تصویر محصول <span class="required">*</span></label>
+                                <input type="url" class="form-control" id="image" name="image" 
+                                       value="{{ product.image if editing else '' }}" required 
+                                       placeholder="https://example.com/image.jpg">
+                                <div id="imagePreview" class="image-preview mt-2">
+                                    {% if editing and product.image %}
+                                    <img src="{{ product.image }}" alt="پیش‌نمایش">
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="stock"><i class="fas fa-cubes"></i> موجودی انبار <span class="required">*</span></label>
+                                <input type="number" class="form-control" id="stock" name="stock" 
+                                       value="{{ product.stock if editing else '' }}" required min="0" 
+                                       placeholder="تعداد موجود در انبار">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="description"><i class="fas fa-align-right"></i> توضیحات محصول <span class="required">*</span></label>
+                                <textarea class="form-control" id="description" name="description" rows="4" required 
+                                          placeholder="توضیحات کامل محصول را وارد کنید...">{{ product.description if editing else '' }}</textarea>
+                            </div>
+                        </div>
+                        
+                        <!-- Sizes Section -->
+                        <div class="form-section">
+                            <h4><i class="fas fa-ruler"></i> سایزهای موجود <span class="required">*</span></h4>
+                            <div class="dynamic-list" id="sizesList">
+                                {% if editing and product.sizes %}
+                                    {% for size in product.sizes %}
+                                    <div class="dynamic-item">
+                                        <input type="text" name="sizes[]" class="form-control" value="{{ size }}" required placeholder="مثال: 2-3 سال">
+                                        <button type="button" class="btn btn-danger btn-sm remove-item"><i class="fas fa-times"></i></button>
+                                    </div>
+                                    {% endfor %}
+                                {% else %}
+                                    <div class="dynamic-item">
+                                        <input type="text" name="sizes[]" class="form-control" required placeholder="مثال: 2-3 سال">
+                                        <button type="button" class="btn btn-danger btn-sm remove-item"><i class="fas fa-times"></i></button>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <button type="button" class="btn btn-outline-primary btn-sm add-item" data-target="sizesList" data-placeholder="مثال: 3-4 سال">
+                                <i class="fas fa-plus"></i> افزودن سایز
+                            </button>
+                        </div>
+                        
+                        <!-- Colors Section -->
+                        <div class="form-section">
+                            <h4><i class="fas fa-palette"></i> رنگ‌های موجود <span class="required">*</span></h4>
+                            <div class="dynamic-list" id="colorsList">
+                                {% if editing and product.colors %}
+                                    {% for color in product.colors %}
+                                    <div class="dynamic-item">
+                                        <input type="text" name="colors[]" class="form-control" value="{{ color }}" required placeholder="مثال: صورتی">
+                                        <button type="button" class="btn btn-danger btn-sm remove-item"><i class="fas fa-times"></i></button>
+                                    </div>
+                                    {% endfor %}
+                                {% else %}
+                                    <div class="dynamic-item">
+                                        <input type="text" name="colors[]" class="form-control" required placeholder="مثال: صورتی">
+                                        <button type="button" class="btn btn-danger btn-sm remove-item"><i class="fas fa-times"></i></button>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <button type="button" class="btn btn-outline-primary btn-sm add-item" data-target="colorsList" data-placeholder="مثال: آبی">
+                                <i class="fas fa-plus"></i> افزودن رنگ
+                            </button>
+                        </div>
+                        
+                        <!-- Discount Section -->
+                        <div class="form-section discount-section">
+                            <h4><i class="fas fa-percent"></i> تنظیمات تخفیف</h4>
+                            
+                            <div class="form-check discount-toggle">
+                                <input type="checkbox" class="form-check-input" id="has_discount" name="has_discount" 
+                                       {% if editing and product.has_discount %}checked{% endif %}>
+                                <label class="form-check-label" for="has_discount">
+                                    <i class="fas fa-toggle-on"></i> فعال‌سازی تخفیف برای این محصول
+                                </label>
+                            </div>
+                            
+                            <div class="discount-fields" id="discountFields" style="{% if not editing or not product.has_discount %}display: none;{% endif %}">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="discount_percent"><i class="fas fa-percent"></i> درصد تخفیف</label>
+                                            <div class="input-group">
+                                                <input type="number" class="form-control" id="discount_percent" name="discount_percent" 
+                                                       value="{{ product.discount_percent if editing and product.discount_percent else '' }}" 
+                                                       min="1" max="99" placeholder="مثال: 25">
+                                                <span class="input-group-text">%</span>
+                                            </div>
+                                            <small class="form-text text-muted">عددی بین ۱ تا ۹۹ وارد کنید</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="discount_start"><i class="fas fa-calendar-alt"></i> تاریخ شروع تخفیف</label>
+                                            <input type="text" class="form-control jalali-date" id="discount_start" name="discount_start" 
+                                                   value="{{ product.discount_start if editing and product.discount_start else today }}" 
+                                                   placeholder="۱۴۰۳/۱۰/۰۱" data-min-date="{{ today }}">
+                                            <small class="form-text text-muted">تاریخ نمی‌تواند قبل از امروز باشد</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="discount_end"><i class="fas fa-calendar-alt"></i> تاریخ پایان تخفیف</label>
+                                            <input type="text" class="form-control jalali-date" id="discount_end" name="discount_end" 
+                                                   value="{{ product.discount_end if editing and product.discount_end else '' }}" 
+                                                   placeholder="۱۴۰۳/۱۰/۱۵">
+                                            <small class="form-text text-muted">حداقل یک روز بعد از شروع</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="discount-preview" id="discountPreview">
+                                    <h5><i class="fas fa-calculator"></i> پیش‌نمایش قیمت</h5>
+                                    <div class="preview-content">
+                                        <p>قیمت اصلی: <span id="originalPrice">-</span> تومان</p>
+                                        <p>میزان تخفیف: <span id="discountAmount">-</span> تومان</p>
+                                        <p class="final-price">قیمت نهایی: <span id="finalPrice">-</span> تومان</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Submit Buttons -->
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                {% if editing %}
+                                <i class="fas fa-save"></i> ذخیره تغییرات
+                                {% else %}
+                                <i class="fas fa-plus"></i> افزودن محصول
+                                {% endif %}
+                            </button>
+                            <a href="{{ url_for('admin_products') }}" class="btn btn-secondary btn-lg">
+                                <i class="fas fa-times"></i> انصراف
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Toggle discount fields
+    const discountCheckbox = document.getElementById('has_discount');
+    const discountFields = document.getElementById('discountFields');
+    
+    discountCheckbox.addEventListener('change', function() {
+        discountFields.style.display = this.checked ? 'block' : 'none';
+        if (this.checked) {
+            document.getElementById('discount_percent').setAttribute('required', 'required');
+            document.getElementById('discount_start').setAttribute('required', 'required');
+            document.getElementById('discount_end').setAttribute('required', 'required');
+        } else {
+            document.getElementById('discount_percent').removeAttribute('required');
+            document.getElementById('discount_start').removeAttribute('required');
+            document.getElementById('discount_end').removeAttribute('required');
+        }
+    });
+    
+    // Dynamic list add/remove
+    document.querySelectorAll('.add-item').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const targetId = this.dataset.target;
+            const placeholder = this.dataset.placeholder;
+            const list = document.getElementById(targetId);
+            const newItem = document.createElement('div');
+            newItem.className = 'dynamic-item';
+            newItem.innerHTML = `
+                <input type="text" name="${targetId === 'sizesList' ? 'sizes[]' : 'colors[]'}" class="form-control" required placeholder="${placeholder}">
+                <button type="button" class="btn btn-danger btn-sm remove-item"><i class="fas fa-times"></i></button>
+            `;
+            list.appendChild(newItem);
+            attachRemoveHandler(newItem.querySelector('.remove-item'));
+        });
+    });
+    
+    function attachRemoveHandler(btn) {
+        btn.addEventListener('click', function() {
+            const list = this.closest('.dynamic-list');
+            if (list.children.length > 1) {
+                this.closest('.dynamic-item').remove();
+            } else {
+                alert('حداقل یک مورد باید وجود داشته باشد.');
+            }
+        });
+    }
+    
+    document.querySelectorAll('.remove-item').forEach(attachRemoveHandler);
+    
+    // Image preview
+    const imageInput = document.getElementById('image');
+    const imagePreview = document.getElementById('imagePreview');
+    
+    imageInput.addEventListener('input', function() {
+        if (this.value) {
+            imagePreview.innerHTML = `<img src="${this.value}" alt="پیش‌نمایش" onerror="this.parentElement.innerHTML='<p class=text-danger>تصویر یافت نشد</p>'">`;
+        } else {
+            imagePreview.innerHTML = '';
+        }
+    });
+    
+    // Discount preview calculation
+    const priceInput = document.getElementById('price');
+    const discountInput = document.getElementById('discount_percent');
+    
+    function updateDiscountPreview() {
+        const price = parseInt(priceInput.value) || 0;
+        const discount = parseInt(discountInput.value) || 0;
+        
+        if (price > 0 && discount > 0) {
+            const discountAmount = Math.floor(price * discount / 100);
+            const finalPrice = price - discountAmount;
+            
+            document.getElementById('originalPrice').textContent = price.toLocaleString('fa-IR');
+            document.getElementById('discountAmount').textContent = discountAmount.toLocaleString('fa-IR');
+            document.getElementById('finalPrice').textContent = finalPrice.toLocaleString('fa-IR');
+        }
+    }
+    
+    priceInput.addEventListener('input', updateDiscountPreview);
+    discountInput.addEventListener('input', updateDiscountPreview);
+    updateDiscountPreview();
+    
+    // Date validation
+    const discountStart = document.getElementById('discount_start');
+    const discountEnd = document.getElementById('discount_end');
+    
+    discountEnd.addEventListener('change', function() {
+        if (discountStart.value && this.value) {
+            if (this.value <= discountStart.value) {
+                alert('تاریخ پایان باید حداقل یک روز بعد از تاریخ شروع باشد.');
+                this.value = '';
+            }
+        }
+    });
+});
+</script>
+{% endblock %}

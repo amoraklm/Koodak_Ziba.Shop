@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+
+{% block title %}مدیریت کاربران - کودک زیبا{% endblock %}
+
+{% block content %}
+<section class="admin-section">
+    <div class="container-fluid">
+        <div class="admin-header">
+            <div class="admin-breadcrumb">
+                <a href="{{ url_for('admin_dashboard') }}"><i class="fas fa-tachometer-alt"></i> داشبورد</a>
+                <i class="fas fa-chevron-left"></i>
+                <span>مدیریت کاربران</span>
+            </div>
+        </div>
+        
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h3><i class="fas fa-users"></i> لیست کاربران ({{ users|length }} کاربر)</h3>
+            </div>
+            <div class="table-responsive">
+                <table class="table admin-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>نام کاربر</th>
+                            <th>ایمیل</th>
+                            <th>شماره موبایل</th>
+                            <th>تاریخ ثبت نام</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in users %}
+                        <tr>
+                            <td>{{ user.id }}</td>
+                            <td>
+                                <div class="user-info">
+                                    <i class="fas fa-user-circle fa-2x"></i>
+                                    <span>{{ user.username }}</span>
+                                </div>
+                            </td>
+                            <td>
+                                <a href="mailto:{{ user.email }}">{{ user.email }}</a>
+                            </td>
+                            <td>{{ user.phone if user.phone else '-' }}</td>
+                            <td>
+                                <span class="date-badge">
+                                    <i class="fas fa-calendar-alt"></i> {{ user.created_at }}
+                                </span>
+                            </td>
+                            <td>
+                                <div class="action-buttons">
+                                    <a href="{{ url_for('admin_edit_user', user_id=user.id) }}" class="btn btn-sm btn-warning" title="ویرایش">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <button type="button" class="btn btn-sm btn-danger" title="حذف" 
+                                            onclick="confirmDeleteUser({{ user.id }}, '{{ user.username }}')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center py-5">
+                                <i class="fas fa-users fa-3x text-muted mb-3"></i>
+                                <p class="text-muted">هنوز کاربری ثبت نام نکرده است.</p>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteUserModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fas fa-exclamation-triangle text-danger"></i> تأیید حذف</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>آیا از حذف کاربر <strong id="userName"></strong> مطمئن هستید؟</p>
+                <p class="text-muted small">این عملیات قابل بازگشت نیست و تمام اطلاعات کاربر حذف خواهد شد.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">انصراف</button>
+                <a href="#" id="deleteUserLink" class="btn btn-danger">
+                    <i class="fas fa-trash"></i> حذف کاربر
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function confirmDeleteUser(userId, userName) {
+    document.getElementById('userName').textContent = userName;
+    document.getElementById('deleteUserLink').href = '/admin/delete_user/' + userId;
+    new bootstrap.Modal(document.getElementById('deleteUserModal')).show();
+}
+</script>
+{% endblock %}

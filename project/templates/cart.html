@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block title %}سبد خرید - کودک زیبا{% endblock %}
+
+{% block content %}
+<section class="cart-section">
+    <div class="container">
+        <h1 class="page-title"><i class="fas fa-shopping-cart"></i> سبد خرید شما</h1>
+        
+        {% if cart_items %}
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="cart-items">
+                    {% for item in cart_items %}
+                    <div class="cart-item">
+                        <div class="cart-item-image">
+                            <img src="{{ item.image }}" alt="{{ item.name }}">
+                        </div>
+                        <div class="cart-item-details">
+                            <h5>{{ item.name }}</h5>
+                            <p class="item-age">{{ item.age_group }}</p>
+                            <span class="item-category {{ item.category }}">
+                                {% if item.category == 'girls' %}دخترانه
+                                {% elif item.category == 'boys' %}پسرانه
+                                {% else %}نوزاد{% endif %}
+                            </span>
+                            {% if item.selected_size %}
+                            <p class="item-variant"><i class="fas fa-ruler"></i> سایز: {{ item.selected_size }}</p>
+                            {% endif %}
+                            {% if item.selected_color %}
+                            <p class="item-variant"><i class="fas fa-palette"></i> رنگ: {{ item.selected_color }}</p>
+                            {% endif %}
+                        </div>
+                        <div class="cart-item-quantity">
+                            <form action="{{ url_for('update_cart', product_id=item.id) }}" method="POST" class="quantity-form">
+                                <div class="quantity-input">
+                                    <button type="button" class="qty-btn minus">-</button>
+                                    <input type="number" name="quantity" value="{{ item.quantity }}" min="1" max="{{ item.stock }}">
+                                    <button type="button" class="qty-btn plus">+</button>
+                                </div>
+                                <button type="submit" class="btn btn-sm btn-outline-primary mt-2">بروزرسانی</button>
+                            </form>
+                        </div>
+                        <div class="cart-item-price">
+                            <p class="item-price">{{ item.final_price|format_price }} تومان</p>
+                            <p class="item-subtotal">{{ item.subtotal|format_price }} تومان</p>
+                        </div>
+                        <div class="cart-item-remove">
+                            <a href="{{ url_for('remove_from_cart', product_id=item.id) }}" class="btn btn-danger btn-sm">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                
+                <div class="cart-actions">
+                    <a href="{{ url_for('index') }}" class="btn btn-outline-primary">
+                        <i class="fas fa-arrow-right"></i> ادامه خرید
+                    </a>
+                    <a href="{{ url_for('clear_cart') }}" class="btn btn-outline-danger">
+                        <i class="fas fa-trash-alt"></i> خالی کردن سبد
+                    </a>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="cart-summary">
+                    <h4><i class="fas fa-receipt"></i> خلاصه سفارش</h4>
+                    <div class="summary-row">
+                        <span>جمع کل</span>
+                        <span>{{ total|format_price }} تومان</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>هزینه ارسال</span>
+                        <span>{% if total >= 500000 %}رایگان{% else %}۳۰,۰۰۰ تومان{% endif %}</span>
+                    </div>
+                    {% if total < 500000 %}
+                    <div class="free-shipping-notice">
+                        <i class="fas fa-info-circle"></i>
+                        {{ (500000 - total)|format_price }} تومان دیگر بخرید تا ارسال رایگان شود!
+                    </div>
+                    {% endif %}
+                    <hr>
+                    <div class="summary-row total">
+                        <span>مبلغ قابل پرداخت</span>
+                        <span>{{ (total + (0 if total >= 500000 else 30000))|format_price }} تومان</span>
+                    </div>
+                    <button class="btn btn-primary btn-lg btn-checkout">
+                        <i class="fas fa-lock"></i> پرداخت و ثبت سفارش
+                    </button>
+                    <div class="secure-checkout">
+                        <i class="fas fa-shield-alt"></i> پرداخت امن
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="empty-cart">
+            <i class="fas fa-shopping-basket"></i>
+            <h3>سبد خرید شما خالی است</h3>
+            <p>به نظر می‌رسد هنوز محصولی اضافه نکرده‌اید.</p>
+            <a href="{{ url_for('index') }}" class="btn btn-primary btn-lg">
+                <i class="fas fa-shopping-bag"></i> شروع خرید
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

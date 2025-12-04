@@ -1,0 +1,23 @@
+[
+    {
+        "id": 1,
+        "name": "تی شرت",
+        "price": 500000,
+        "category": "baby",
+        "age_group": "0-3 ماه",
+        "sizes": [
+            "1"
+        ],
+        "colors": [
+            "آبی"
+        ],
+        "description": "حوش رنگ خوش دوخت",
+        "image": "https://dkstatics-public.digikala.com/digikala-products/87c66e0824b8c068a8a08fae7e80662b138fd129_1758185024.jpg?x-oss-process=image/resize,m_lfit,h_800,w_800/format,webp/quality,q_90",
+        "stock": 10,
+        "has_discount": true,
+        "discount_percent": 10,
+        "discount_start": "1404/09/13",
+        "discount_end": "1404/09/25",
+        "created_at": "1404/09/13"
+    }
+]

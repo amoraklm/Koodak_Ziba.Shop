@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block title %}تماس با ما - کودک زیبا{% endblock %}
+
+{% block content %}
+<section class="contact-hero">
+    <div class="container">
+        <h1><i class="fas fa-envelope"></i> تماس با ما</h1>
+        <p>خوشحال می‌شویم صدای شما را بشنویم!</p>
+    </div>
+</section>
+
+<section class="contact-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6 mb-4">
+                <div class="contact-form-card">
+                    <h3><i class="fas fa-paper-plane"></i> پیام خود را بفرستید</h3>
+                    <form method="POST" class="contact-form">
+                        <div class="form-group">
+                            <label for="name"><i class="fas fa-user"></i> نام شما</label>
+                            <input type="text" class="form-control" id="name" name="name" required placeholder="نام خود را وارد کنید">
+                        </div>
+                        <div class="form-group">
+                            <label for="email"><i class="fas fa-envelope"></i> ایمیل شما</label>
+                            <input type="email" class="form-control" id="email" name="email" required placeholder="ایمیل خود را وارد کنید">
+                        </div>
+                        <div class="form-group">
+                            <label for="subject"><i class="fas fa-tag"></i> موضوع</label>
+                            <select class="form-control" id="subject" name="subject">
+                                <option value="general">سوال عمومی</option>
+                                <option value="order">سوال درباره سفارش</option>
+                                <option value="returns">بازگشت و تعویض</option>
+                                <option value="feedback">بازخورد</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message"><i class="fas fa-comment"></i> پیام</label>
+                            <textarea class="form-control" id="message" name="message" rows="5" required placeholder="چگونه می‌توانیم کمک کنیم؟"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-paper-plane"></i> ارسال پیام
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="contact-info-card">
+                    <h3><i class="fas fa-info-circle"></i> اطلاعات تماس</h3>
+                    <div class="contact-info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h5>آدرس</h5>
+                            <p>تهران، خیابان ولیعصر، پلاک ۱۲۳</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h5>تلفن</h5>
+                            <p>۰۲۱-۱۲۳۴۵۶۷۸</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h5>ایمیل</h5>
+                            <p>info@koodakziba.ir</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h5>ساعات کاری</h5>
+                            <p>شنبه تا پنجشنبه: ۹ صبح تا ۶ عصر<br>جمعه: تعطیل</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="social-card">
+                    <h3><i class="fas fa-share-alt"></i> ما را دنبال کنید</h3>
+                    <div class="social-links-large">
+                        <a href="#" class="social-link instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link telegram"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="social-link whatsapp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,20 @@
+[
+    {
+        "id": 1,
+        "username": "ادمین",
+        "email": "KoodakZiba_Admin@gmail.com",
+        "password": "scrypt:32768:8:1$WQrnBwZuvcTNLOED$f3e3cde92fd4a40380e2f900a87228c74a3bf19552b54cd5d72916193c59e3a29aaae0076f2e3448701cc9dc6066f62be2c1471aba79e439a69346fa78c67a58",
+        "phone": "09123456789",
+        "is_admin": true,
+        "created_at": "1403/09/01 - 10:00"
+    },
+    {
+        "id": 2,
+        "username": "بهاره اکبری",
+        "email": "abcdefg@gmail.com",
+        "phone": "09905510121",
+        "password": "scrypt:32768:8:1$uBTfTJxlumYHVxFe$d91d8fb1ca14fd670c379951a96ba12bb47512229a9340904922c22bdaadb8cd631a6c473520273b03e2868259e76047de448ad1cbd0687a8293d21c374ce3dd",
+        "is_admin": false,
+        "created_at": "1404/09/13 - 13:58"
+    }
+]
